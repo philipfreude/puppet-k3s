@@ -22,7 +22,8 @@ class k3s::install {
     mode   => '0755',
   }
 
-  $token = pick($k3s::token, stdlib::fqdn_rand_string(32))
+  # to_yaml below also marks the content of the config file as sensitive
+  $token = Sensitive(pick($k3s::token.unwrap, stdlib::fqdn_rand_string(32)))
 
   file { ['/etc/rancher', '/etc/rancher/k3s']:
     ensure => directory,
